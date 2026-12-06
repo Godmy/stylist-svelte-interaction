@@ -1,5 +1,6 @@
+import type { RecipeScrollPhaseDebug } from '$stylist/animation/interface/recipe/scroll-phase-debug';
 /** Reactive behavior of scroll-phase-debug; props are read lazily when needed. */
-export function createScrollPhaseDebugComponentState() {
+export function createScrollPhaseDebugComponentState(_props?: () => RecipeScrollPhaseDebug) {
 	let viewportWidth = $state(0);
 	let viewportHeight = $state(0);
 	function trackViewport(_node: HTMLElement) {

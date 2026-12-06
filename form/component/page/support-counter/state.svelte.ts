@@ -1,7 +1,8 @@
 import { cooldownCounter } from '$stylist/form/function/resolve/cooldown-counter';
+import type { RecipeSupportCounter } from '$stylist/form/interface/recipe/support-counter';
 
 /** Reactive behavior of support-counter; props are read lazily when needed. */
-export function createSupportCounterComponentState() {
+export function createSupportCounterComponentState(_props?: () => RecipeSupportCounter) {
 	let count = $state(42);
 	let amount = $state(1);
 	let now = $state(0);
