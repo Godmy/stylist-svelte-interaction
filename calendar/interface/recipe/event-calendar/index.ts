@@ -14,6 +14,10 @@ export interface RecipeEventCalendar {
 	class?: string;
 	showAllDayEvents?: boolean;
 	showEventDuration?: boolean;
+	/** Month view: events shown in a day cell before a «+N» chip that opens the day; default 3. */
+	monthEventLimit?: number;
+	/** Text of the «+N» chip for screen readers, e.g. 'Ещё событий'; default 'More events'. */
+	moreLabel?: string;
 	/** BCP 47 locale of titles, weekdays and times; default 'en-US'. */
 	locale?: string;
 	/** First column of the month and week grids: 0 = Sunday (default), 1 = Monday. */

@@ -41,6 +41,8 @@ export function createEventCalendarState(getProps: () => RecipeEventCalendar) {
 	const headerClassProp = $derived(props.headerClass ?? '');
 	const showAllDayEvents = $derived(props.showAllDayEvents ?? true);
 	const showEventDuration = $derived(props.showEventDuration ?? true);
+	const monthEventLimit = $derived(Math.max(1, props.monthEventLimit ?? 3));
+	const moreLabel = $derived(props.moreLabel ?? 'More events');
 	const locale = $derived(props.locale ?? 'en-US');
 	const weekStartsOn = $derived(props.weekStartsOn ?? 0);
 	const labels = $derived({ ...DEFAULT_LABELS, ...props.labels });
@@ -120,6 +122,8 @@ export function createEventCalendarState(getProps: () => RecipeEventCalendar) {
 			headerClass: _headerClass,
 			showAllDayEvents: _showAllDayEvents,
 			showEventDuration: _showEventDuration,
+			monthEventLimit: _monthEventLimit,
+			moreLabel: _moreLabel,
 			locale: _locale,
 			weekStartsOn: _weekStartsOn,
 			labels: _labels,
@@ -169,6 +173,13 @@ export function createEventCalendarState(getProps: () => RecipeEventCalendar) {
 
 	function handleDayClick(date: Date): void {
 		props.onEventCreate?.(date);
+	}
+
+	/** The «+N» chip of a month cell: the day view of that date. */
+	function openDay(date: Date, e: Event): void {
+		e.stopPropagation();
+		currentDate = new Date(date);
+		changeViewMode('day');
 	}
 
 	function handleEventClick(event: SlotCalendarEvent, e: Event): void {
@@ -332,6 +343,12 @@ export function createEventCalendarState(getProps: () => RecipeEventCalendar) {
 		get showAllDayEvents() {
 			return showAllDayEvents;
 		},
+		get monthEventLimit() {
+			return monthEventLimit;
+		},
+		get moreLabel() {
+			return moreLabel;
+		},
 		get showEventDuration() {
 			return showEventDuration;
 		},
@@ -360,6 +377,7 @@ export function createEventCalendarState(getProps: () => RecipeEventCalendar) {
 		navigateToToday,
 		changeViewMode,
 		handleDayClick,
+		openDay,
 		handleEventClick,
 		handleEventEdit,
 		handleEventDelete,

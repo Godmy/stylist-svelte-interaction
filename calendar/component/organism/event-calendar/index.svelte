@@ -118,7 +118,7 @@
 					<div class={state.getDateNumberClasses(day.isToday)}>{day.date.getDate()}</div>
 					<div class="c-event-calendar__day-events">
 						{#if state.showAllDayEvents}
-							{#each day.events as event}
+							{#each day.events.slice(0, state.monthEventLimit) as event}
 								<div
 									class="{state.getEventClasses(!!event.color, event.color)} {state.eventClass}"
 									style={event.color ? `background-color: ${event.color}` : undefined}
@@ -138,6 +138,15 @@
 									{/if}
 								</div>
 							{/each}
+							{#if day.events.length > state.monthEventLimit}
+								<button
+									type="button"
+									class="c-event-calendar__more"
+									aria-label={`${state.moreLabel}: ${day.events.length - state.monthEventLimit}`}
+									onclick={(e) => state.openDay(day.date, e)}
+									>+{day.events.length - state.monthEventLimit}</button
+								>
+							{/if}
 						{/if}
 					</div>
 				</div>
@@ -296,7 +305,36 @@
 	}
 
 	.c-event-calendar__day .c-event-calendar__day-events {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-height: 0;
 		padding: 0;
+	}
+	.c-event-calendar__day .c-event-calendar__event {
+		flex: none;
+		margin: 0;
+	}
+	/* More events than fit: a round «+N» chip at the bottom opens the day. */
+	.c-event-calendar__more {
+		align-self: flex-start;
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.6rem;
+		height: 1.6rem;
+		padding: 0 0.4rem;
+		border: 1px solid var(--color-border-secondary, var(--color-border-primary));
+		border-radius: 999px;
+		background: var(--color-background-primary);
+		color: var(--color-text-secondary);
+		font: inherit;
+		font-size: var(--font-size-3, 0.75rem);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.c-event-calendar__more:hover {
+		color: var(--color-primary-700, var(--color-primary-600));
+		border-color: var(--color-primary-500);
 	}
 
 	/* Weeks share the height; a week with more events grows to fit them (a 1fr track
@@ -323,6 +361,9 @@
 	}
 
 	.c-event-calendar__day {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
 		min-height: 6rem;
 		min-width: 0;
 		padding: var(--space-1, 0.25rem);
@@ -343,17 +384,24 @@
 		color: var(--color-text-tertiary, var(--color-text-secondary));
 	}
 
+	/* The number sits in its own 1.5rem row, today's circle included, so the events below
+	   start at the same height in every cell and never run under the number. */
 	.c-event-calendar__date-num {
-		text-align: start;
-		padding: var(--space-1, 0.25rem);
+		display: flex;
+		flex: none;
+		align-items: center;
+		align-self: flex-start;
+		box-sizing: border-box;
+		min-width: 1.5rem;
+		height: 1.5rem;
+		padding: 0 0.25rem;
 		font-weight: var(--font-weight-medium, 500);
+		line-height: 1;
 	}
 	.c-event-calendar__date-num--today {
-		display: flex;
-		width: 1.5rem;
-		height: 1.5rem;
-		align-items: center;
 		justify-content: center;
+		width: 1.5rem;
+		padding: 0;
 		border-radius: 9999px;
 		background: var(--color-primary-600);
 		color: var(--color-text-inverse, #fff);
