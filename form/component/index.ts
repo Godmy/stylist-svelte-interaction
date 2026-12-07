@@ -1,16 +1,19 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export {
 	FormFooter,
-	FormHeader
+	FormHeader,
+	FormHoneypot
 } from './atom';
 export {
 	CheckboxGroup,
+	FormConsent,
 	FormSelection,
 	ToggleButtonGroup,
 	Validation
 } from './molecule';
 export {
 	AddressForm,
+	ContactForm,
 	FormWithValidation,
 	LoginForm,
 	RatingFeedback,

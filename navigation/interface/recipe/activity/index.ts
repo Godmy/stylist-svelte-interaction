@@ -1,3 +1,4 @@
+import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ContractNavigationEntry } from '$stylist/navigation/interface/contract/navigation-entry';
@@ -8,7 +9,9 @@ import type { ContractNavigator } from '$stylist/navigation/interface/contract/n
  * Activity: app shell with a top app bar, a navigation drawer, switching fragments
  * of a navigation graph and an optional floating action button.
  */
-export interface RecipeActivity extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface RecipeActivity extends ComputeIntersectAll<
+	[Omit<HTMLAttributes<HTMLDivElement>, 'children'>]
+> {
 	graph: ContractNavigationGraph;
 	/** Deep-linked destination id. */
 	initial?: string;
@@ -51,6 +54,8 @@ export interface RecipeActivity extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
 	drawerHeader?: Snippet;
 	/** Custom app-bar title, independent of the page heading hierarchy. */
 	appBarTitle?: Snippet;
+	/** Custom leading control receives the navigation action and the drawer's open state. */
+	appBarLeading?: Snippet<[() => void, boolean]>;
 	/** Footer receives navigation and a callback to dismiss a modal drawer. */
 	drawerFooter?: Snippet<[ContractNavigator, () => void]>;
 	onNavigate?: (entry: ContractNavigationEntry) => void;

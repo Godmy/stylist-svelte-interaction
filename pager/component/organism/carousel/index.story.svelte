@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Carousel from '$stylist/pager/component/organism/carousel/index.svelte';
+	import type { RecipeCarousel } from '$stylist/pager/interface/recipe/carousel';
 
 	// Render of index.story.ts: review-like cards, one of them long enough to scroll inside.
-	let args: { count?: number; perView?: number; maxDots?: number } = $props();
+	let args: Partial<RecipeCarousel> & { count?: number; perView?: number } = $props();
 
 	const items = $derived(
 		Array.from({ length: args.count ?? 12 }, (_, index) => ({
@@ -16,7 +17,12 @@
 </script>
 
 <div style:--carousel-per-view={args.perView ?? 1} style:--carousel-slide-max-height="16rem">
-	<Carousel {items} maxDots={args.maxDots ?? 7} label="Отзывы" slideLabel={(i, n) => `Отзыв ${i + 1} из ${n}`}>
+	<Carousel
+		{items}
+		maxDots={args.maxDots ?? 7}
+		label="Отзывы"
+		slideLabel={(i, n) => `Отзыв ${i + 1} из ${n}`}
+	>
 		{#snippet slide(item: { author: string; text: string })}
 			<article class="_card">
 				<strong>{item.author}</strong>

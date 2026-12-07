@@ -3,9 +3,12 @@ export { FormManager } from './class';
 export {
 	AddressForm,
 	CheckboxGroup,
+	ContactForm,
 	FeedbackScenario,
+	FormConsent,
 	FormFooter,
 	FormHeader,
+	FormHoneypot,
 	FormSelection,
 	FormWithValidation,
 	LoginForm,
@@ -16,19 +19,27 @@ export {
 	ToggleButtonGroup,
 	Validation
 } from './component';
-export { PresetRatingFeedbackLabels } from './const';
+export {
+	CONTACT_FORM_MESSAGES,
+	PresetRatingFeedbackLabels
+} from './const';
 export { cooldownCounter } from './function';
 export type {
+	ContactFormFeedback,
+	ContactFormMessages
+} from './type';
+export type {
 	BehaviorRatingFeedback,
-	RecipeAccountForms,
 	RecipeAddressForm,
 	RecipeCheckboxGroup,
+	RecipeContactForm,
 	RecipeFeedbackScenario,
+	RecipeFormConsent,
 	RecipeFormFooter,
 	RecipeFormHeader,
+	RecipeFormHoneypot,
 	RecipeFormSelection,
 	RecipeFormWithValidation,
-	RecipeInteractionForms,
 	RecipeLoginForm,
 	RecipeRatingFeedback,
 	RecipeSchemaFormDialog,
@@ -37,13 +48,8 @@ export type {
 	RecipeToggleButtonGroup,
 	RecipeValidation,
 	SlotAddressData,
-	SlotFeedbackScenario,
 	SlotFormData,
-	SlotFormFooter,
-	SlotFormHeader,
 	SlotFormSelectionState,
 	SlotLoginCredentials,
-	SlotRatingFeedback,
-	SlotSupportCounter,
 	SlotValidationErrors
 } from './interface';
