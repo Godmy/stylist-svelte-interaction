@@ -24,8 +24,10 @@ export function createBreadcrumbsState(getProps: () => RecipeBreadcrumbs) {
 	}
 
 	function handleNavigate(id: string, event?: MouseEvent) {
+		// A crumb with an href is a plain link unless the host handles navigation itself.
+		if (!props.onNavigate) return;
 		event?.preventDefault();
-		props.onNavigate?.(id);
+		props.onNavigate(id);
 	}
 
 	function handleDropdownSelect(id: string) {
