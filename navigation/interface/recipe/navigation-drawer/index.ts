@@ -8,8 +8,11 @@ export interface RecipeNavigationDrawer extends ComputeIntersectAll<
 	[Omit<RecipeHtmlAside, 'children'>]
 > {
 	sections: ContractNavigationDrawerSection[];
-	/** `modal` slides over a scrim, `permanent` stays beside the content. */
-	mode?: 'modal' | 'permanent';
+	/**
+	 * `modal` slides over a scrim, `permanent` stays beside the content, `sheet` is the
+	 * full-screen phone menu (menu/template/mobile-menu) with `brand`, `userName` and the back arrow.
+	 */
+	mode?: 'modal' | 'permanent' | 'sheet';
 	open?: boolean;
 	isActive?: (id: string) => boolean;
 	onSelect?: (id: string) => void;
@@ -31,4 +34,10 @@ export interface RecipeNavigationDrawer extends ComputeIntersectAll<
 	label?: string;
 	header?: Snippet;
 	footer?: Snippet;
+	/** `sheet` mode: the logo on the menu's top strip (`header` stands in when absent). */
+	brand?: Snippet;
+	/** `sheet` mode: the signed-in user under the strip. */
+	userName?: string;
+	/** `sheet` mode: accessible label of the back arrow. */
+	closeLabel?: string;
 }

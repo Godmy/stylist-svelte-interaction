@@ -44,14 +44,16 @@
 	data-drawer={state.activity.hasDrawer
 		? state.activity.permanent
 			? 'permanent'
-			: 'modal'
+			: props.drawerSheet
+				? 'sheet'
+				: 'modal'
 		: 'none'}
 >
 	{#if state.activity.hasDrawer}
 		<NavigationDrawer
 			class="c-activity__drawer"
 			sections={state.activity.sections}
-			mode={state.activity.permanent ? 'permanent' : 'modal'}
+			mode={state.activity.permanent ? 'permanent' : props.drawerSheet ? 'sheet' : 'modal'}
 			open={state.activity.drawerOpen}
 			isActive={(id) =>
 				props.activeDestination ? id === props.activeDestination : state.navigator.isActive(id)}
@@ -63,6 +65,9 @@
 			header={(props.drawerHeader || props.heading ? drawerHeader : undefined) as
 				Snippet | undefined}
 			footer={(props.drawerFooter ? drawerFooter : undefined) as Snippet | undefined}
+			brand={props.drawerBrand}
+			userName={props.drawerUserName}
+			closeLabel={props.drawerCloseLabel}
 		/>
 	{/if}
 	<HtmlDiv class="c-activity__body" inert={state.activity.modalOpen}>

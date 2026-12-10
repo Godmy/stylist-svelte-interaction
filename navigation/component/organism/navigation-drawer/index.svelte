@@ -9,6 +9,7 @@
 	import HtmlNav from '$stylist/html/component/organism/nav/index.svelte';
 	import HtmlUl from '$stylist/html/component/molecule/ul/index.svelte';
 	import NavigationItem from '$stylist/navigation/component/molecule/navigation-item/index.svelte';
+	import MobileMenu from '$stylist/menu/component/template/mobile-menu/index.svelte';
 	import { isIconName } from '$stylist/svg/function/check/icon-name';
 	import type { RecipeNavigationDrawer } from '$stylist/navigation/interface/recipe/navigation-drawer';
 
@@ -28,6 +29,9 @@
 		label = 'Navigation',
 		header,
 		footer,
+		brand,
+		userName,
+		closeLabel,
 		class: className,
 		...rest
 	}: RecipeNavigationDrawer = $props();
@@ -89,20 +93,7 @@
 	<HtmlDiv class="c-navigation-drawer__scrim" aria-hidden="true" onclick={state.close} />
 {/if}
 
-<HtmlAside
-	bind:element
-	{...rest}
-	class={['c-navigation-drawer', className]}
-	data-mode={mode}
-	data-open={state.visible || undefined}
-	inert={!state.visible}
-	role={mode === 'modal' ? 'dialog' : undefined}
-	aria-modal={mode === 'modal' ? 'true' : undefined}
-	aria-label={mode === 'modal' ? label : undefined}
->
-	{#if header}
-		<HtmlDiv class="c-navigation-drawer__header">{@render header()}</HtmlDiv>
-	{/if}
+{#snippet navigation()}
 	<HtmlNav class="c-navigation-drawer__nav" aria-label={label}>
 		{#if accordion}
 			<Accordion class="c-navigation-drawer__accordion" defaultValue={state.activeSection}>
@@ -132,10 +123,49 @@
 			{/each}
 		{/if}
 	</HtmlNav>
-	{#if footer}
-		<HtmlDiv class="c-navigation-drawer__footer">{@render footer()}</HtmlDiv>
-	{/if}
-</HtmlAside>
+{/snippet}
+
+{#if mode === 'sheet'}
+	<MobileMenu
+		{open}
+		{label}
+		{closeLabel}
+		title={userName}
+		brand={brand ?? header}
+		{footer}
+		onClose={state.close}
+	>
+		<HtmlAside
+			bind:element
+			{...rest}
+			class={['c-navigation-drawer', className]}
+			data-mode="sheet"
+			data-open=""
+		>
+			{@render navigation()}
+		</HtmlAside>
+	</MobileMenu>
+{:else}
+	<HtmlAside
+		bind:element
+		{...rest}
+		class={['c-navigation-drawer', className]}
+		data-mode={mode}
+		data-open={state.visible || undefined}
+		inert={!state.visible}
+		role={mode === 'modal' ? 'dialog' : undefined}
+		aria-modal={mode === 'modal' ? 'true' : undefined}
+		aria-label={mode === 'modal' ? label : undefined}
+	>
+		{#if header}
+			<HtmlDiv class="c-navigation-drawer__header">{@render header()}</HtmlDiv>
+		{/if}
+		{@render navigation()}
+		{#if footer}
+			<HtmlDiv class="c-navigation-drawer__footer">{@render footer()}</HtmlDiv>
+		{/if}
+	</HtmlAside>
+{/if}
 
 <style>
 	:global {
@@ -168,6 +198,14 @@
 			transform: none;
 			visibility: visible;
 			transition: transform var(--duration-300, 300ms) var(--easing-emphasized, ease);
+		}
+		/* Inside the full-screen sheet: the sheet scrolls and frames it. */
+		.c-navigation-drawer[data-mode='sheet'] {
+			width: 100%;
+			height: auto;
+			flex: 1;
+			overflow: visible;
+			background: none;
 		}
 		.c-navigation-drawer[data-mode='permanent'] {
 			width: 18rem;

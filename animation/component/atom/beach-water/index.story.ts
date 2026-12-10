@@ -15,6 +15,8 @@ export default {
 		backColor: '#ffffff',
 		middleColor: '#ffffff',
 		frontColor: '#ffffff',
+		orientation: 'horizontal',
+		flip: false,
 		still: false
 	},
 	controls: {
@@ -24,6 +26,8 @@ export default {
 		backColor: { type: 'color' },
 		middleColor: { type: 'color' },
 		frontColor: { type: 'color' },
+		orientation: { type: 'select', options: ['horizontal', 'vertical'] },
+		flip: { type: 'boolean', description: 'Vertical: water on the left, crests to the right' },
 		still: { type: 'boolean' }
 	},
 	// Checkered stage so the transparent top of the white waves stays visible.

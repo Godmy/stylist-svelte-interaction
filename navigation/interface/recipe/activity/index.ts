@@ -56,6 +56,17 @@ export interface RecipeActivity extends ComputeIntersectAll<
 	appBarTitle?: Snippet;
 	/** Custom leading control receives the navigation action and the drawer's open state. */
 	appBarLeading?: Snippet<[() => void, boolean]>;
+	/**
+	 * Below the permanent-drawer query the drawer is the full-screen phone menu
+	 * (menu/template/mobile-menu) instead of a modal side sheet over a scrim.
+	 */
+	drawerSheet?: boolean;
+	/** Full-screen drawer: the logo on its top strip (`drawerHeader` stands in when absent). */
+	drawerBrand?: Snippet;
+	/** Full-screen drawer: the signed-in user under the strip. */
+	drawerUserName?: string;
+	/** Full-screen drawer: accessible label of its back arrow. */
+	drawerCloseLabel?: string;
 	/** Footer receives navigation and a callback to dismiss a modal drawer. */
 	drawerFooter?: Snippet<[ContractNavigator, () => void]>;
 	onNavigate?: (entry: ContractNavigationEntry) => void;

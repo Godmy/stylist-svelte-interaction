@@ -95,6 +95,10 @@ export function createActivityState(getProps: () => RecipeActivity) {
 			drawerHeader: _drawerHeader,
 			appBarTitle: _appBarTitle,
 			drawerFooter: _drawerFooter,
+			drawerSheet: _drawerSheet,
+			drawerBrand: _drawerBrand,
+			drawerUserName: _drawerUserName,
+			drawerCloseLabel: _drawerCloseLabel,
 			onNavigate: _onNavigate,
 			class: _class,
 			...rest
