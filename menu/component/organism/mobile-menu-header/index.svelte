@@ -5,16 +5,21 @@
 	// the strip's colour with smooth curves on both sides, holding the title — a greeting,
 	// the user's name or the open section (2026-12-10, Dmitrii).
 	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
+	import createMobileMenuHeaderState from '$stylist/menu/component/organism/mobile-menu-header/state.svelte';
 	import type { RecipeMobileMenuHeader } from '$stylist/menu/interface/recipe/mobile-menu-header';
 
 	let {
 		brand,
 		title,
+		nextTitle,
+		titleBlend,
 		onClose,
 		closeLabel = 'Close menu',
 		class: className,
 		...rest
 	}: RecipeMobileMenuHeader = $props();
+
+	const state = createMobileMenuHeaderState(() => ({ title, nextTitle, titleBlend, onClose }));
 </script>
 
 <div {...rest} class={['c-mobile-menu-header', className]}>
@@ -31,7 +36,31 @@
 	</div>
 	{#if title}
 		<p class="c-mobile-menu-header__tab">
-			<span class="c-mobile-menu-header__title">{title}</span>
+			<!-- 2026-12-10 (Dmitrii): following a scroll, the title turns into the next one —
+			     the old name goes up and fades, the new one comes up from below and shows; the
+			     tab's width follows. -->
+			<span
+				class="c-mobile-menu-header__titles"
+				class:c-mobile-menu-header__titles--blend={state.blending}
+				style:width={state.blending ? state.width : undefined}
+			>
+				<span
+					class="c-mobile-menu-header__title"
+					bind:offsetWidth={state.titleWidth}
+					style:opacity={state.blending ? state.leaving : undefined}
+					style:translate={state.blending ? `-50% ${-state.blend * 1.3}em` : undefined}
+					>{title}</span
+				>
+				{#if nextTitle}
+					<span
+						class="c-mobile-menu-header__title c-mobile-menu-header__title--next"
+						aria-hidden="true"
+						bind:offsetWidth={state.nextWidth}
+						style:opacity={state.arriving}
+						style:translate={`-50% ${(1 - state.blend) * 1.3}em`}>{nextTitle}</span
+					>
+				{/if}
+			</span>
 		</p>
 	{/if}
 </div>
@@ -129,11 +158,37 @@
 				var(--tab-fill) var(--tab-r)
 			);
 		}
-		.c-mobile-menu-header__title {
+		.c-mobile-menu-header__titles {
+			position: relative;
 			display: block;
+		}
+		.c-mobile-menu-header__titles--blend {
+			height: 1.3em;
+			margin-inline: auto;
+			/* The names slide in and out of the tab, not over the strip; sideways they keep
+			   their whole length while the tab narrows or widens. */
+			overflow-x: visible;
+			overflow-y: clip;
+		}
+		.c-mobile-menu-header__title {
+			display: inline-block;
+			max-width: 100%;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
+			vertical-align: top;
+		}
+		/* While turning, both names sit centred on top of each other. */
+		.c-mobile-menu-header__titles--blend .c-mobile-menu-header__title,
+		.c-mobile-menu-header__title--next {
+			position: absolute;
+			top: 0;
+			left: 50%;
+			max-width: none;
+		}
+		.c-mobile-menu-header__title--next {
+			opacity: 0;
+			pointer-events: none;
 		}
 	}
 </style>

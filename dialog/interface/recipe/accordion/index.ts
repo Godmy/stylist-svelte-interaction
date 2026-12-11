@@ -8,6 +8,8 @@ export interface RecipeAccordion extends ComputeIntersectAll<
 		{
 			children?: Snippet;
 			defaultValue?: string;
+			/** The open section, bindable; `null` closes them all. Pass it from the start (`null` for none open) to control the accordion; left out, it keeps its own state from `defaultValue`. */
+			value?: string | null;
 			class?: string;
 		}
 	]

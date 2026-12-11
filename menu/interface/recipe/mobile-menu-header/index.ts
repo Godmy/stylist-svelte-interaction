@@ -12,6 +12,10 @@ export interface RecipeMobileMenuHeader extends ComputeIntersectAll<
 			brand?: Snippet;
 			/** Text of the tab under the strip — a greeting, the user's name, the open section; no tab when absent. */
 			title?: string;
+			/** The title it is turning into, following a scroll (e.g. the next section of a list). */
+			nextTitle?: string;
+			/** How far the tab has turned from `title` to `nextTitle`, 0–1. */
+			titleBlend?: number;
 			/** Called by the back arrow: back to the menu's list, or closing it there. */
 			onClose: () => void;
 			/** Accessible label of the back arrow; defaults to «Close menu». */

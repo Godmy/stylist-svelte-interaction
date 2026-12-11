@@ -23,6 +23,10 @@ export interface RecipeMobileMenu extends ComputeIntersectAll<
 			brand?: Snippet;
 			/** Text of the tab under the header: a greeting, the user's name or the open section. */
 			title?: string;
+			/** The title it is turning into, following a scroll (e.g. the next section of a list). */
+			nextTitle?: string;
+			/** How far the tab has turned from `title` to `nextTitle`, 0–1. */
+			titleBlend?: number;
 			children: Snippet;
 			footer?: Snippet;
 			/**

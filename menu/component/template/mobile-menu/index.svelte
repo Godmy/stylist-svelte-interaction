@@ -14,6 +14,8 @@
 		onClose,
 		brand,
 		title,
+		nextTitle,
+		titleBlend,
 		children,
 		footer,
 		wave = true,
@@ -45,7 +47,7 @@
 		tabindex="-1"
 		transition:slide
 	>
-		<MobileMenuHeader {brand} {title} {closeLabel} onClose={state.close} />
+		<MobileMenuHeader {brand} {title} {nextTitle} {titleBlend} {closeLabel} onClose={state.close} />
 		<MobileMenuContent>{@render children()}</MobileMenuContent>
 		{#if footer}<MobileMenuFooter>{@render footer()}</MobileMenuFooter>{/if}
 		{#if wave}
@@ -98,6 +100,14 @@
 			);
 			color: var(--color-text-primary);
 			outline: none;
+		}
+		/* 2026-12-10 (Dmitrii): content growing past the screen (an accordion section
+		   opening) must not narrow it — the scrollbar's room is kept from the start
+		   (0 with the overlay scrollbars of phones). Only on the element that scrolls: an
+		   Activity inside scrolls itself, and a second gutter would push its bar off the edge. */
+		.c-mobile-menu .c-mobile-menu-content:not(:has(.c-activity__content)),
+		.c-mobile-menu .c-activity__content {
+			scrollbar-gutter: stable;
 		}
 		/* On top of everything in the sheet, along its right edge: it comes in as the sheet's
 		   leading edge and stays on the right while the menu is open; taps pass through to

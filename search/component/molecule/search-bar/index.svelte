@@ -66,9 +66,12 @@
 			<Icon name="x" size={16} aria-hidden="true" />
 		</HtmlButton>
 	{/if}
-	<HtmlButton type="button" class="c-search-bar__submit" {disabled} onclick={state.triggerSearch}>
-		{submitLabel}
-	</HtmlButton>
+	<!-- No label, no button: the search runs as one types and on Enter. -->
+	{#if submitLabel}
+		<HtmlButton type="button" class="c-search-bar__submit" {disabled} onclick={state.triggerSearch}>
+			{submitLabel}
+		</HtmlButton>
+	{/if}
 </HtmlSearch>
 
 <style>

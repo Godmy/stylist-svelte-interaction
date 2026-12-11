@@ -16,7 +16,7 @@ export interface RecipeSearchBar extends ComputeIntersectAll<
 			 * @default 300
 			 */
 			debounceMs?: number;
-			/** @default 'Search' */
+			/** Text of the submit button; empty: no button (the search runs as one types and on Enter). @default 'Search' */
 			submitLabel?: string;
 			/** @default 'Clear search' */
 			clearLabel?: string;

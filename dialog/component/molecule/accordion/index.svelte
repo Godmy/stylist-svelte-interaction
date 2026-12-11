@@ -3,8 +3,16 @@
 	import { createAccordionState } from '$stylist/dialog/component/molecule/accordion/state.svelte';
 	import type { RecipeAccordion } from '$stylist/dialog/interface/recipe/accordion';
 
-	let props: RecipeAccordion = $props();
-	const state = createAccordionState(() => props);
+	let { value = $bindable(), ...props }: RecipeAccordion = $props();
+	const state = createAccordionState(() => ({
+		...props,
+		get value() {
+			return value;
+		},
+		set value(next) {
+			value = next;
+		}
+	}));
 
 	setContext('accordion-context', {
 		isPanelOpen: state.isPanelOpen,
