@@ -3,6 +3,10 @@ export interface MediaSliderMediaSlide {
 	type: 'image' | 'video';
 	/** Where this asset is actually fetched from at runtime. */
 	src: string;
+	/** Image slides: lighter copies by width (`<url> <w>w, …`); `src` stays the fallback. */
+	srcset?: string;
+	/** Image slides: the rendered width for `srcset`; defaults to `100vw`. */
+	sizes?: string;
 	/** Poster frame shown before a video slide starts playing. */
 	poster?: string;
 	alt?: string;

@@ -107,6 +107,8 @@
 				{:else if slide.type === 'image'}
 					<img
 						class="c-media-slider__media"
+						sizes={slide.srcset ? (slide.sizes ?? '100vw') : undefined}
+						srcset={state.shouldLoad(index) ? slide.srcset : undefined}
 						src={state.shouldLoad(index) ? slide.src : undefined}
 						alt={slide.alt ?? ''}
 						loading="eager"
