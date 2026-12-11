@@ -77,6 +77,13 @@ export function createMediaSliderState(getProps: () => RecipeMediaSlider) {
 		return loadedIndexes.has(index);
 	}
 
+	// Only the picture on screen is fetched at once; the next one starts once it has loaded,
+	// so a page with a dozen photos opens with the weight of one (2026-12-11, Dmitrii).
+	function shouldLoad(index: number) {
+		if (index === currentIndex || index === pendingIndex || loadedIndexes.has(index)) return true;
+		return loadedIndexes.has(currentIndex) && index === (currentIndex + 1) % slides.length;
+	}
+
 	function setHeroAtRest(visible: boolean) {
 		heroAtRest = visible;
 	}
@@ -136,6 +143,7 @@ export function createMediaSliderState(getProps: () => RecipeMediaSlider) {
 		finishTransition,
 		markLoaded,
 		isLoaded,
+		shouldLoad,
 		setHeroAtRest,
 		handleVideoEnded,
 		handleKeyDown

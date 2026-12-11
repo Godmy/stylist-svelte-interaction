@@ -107,9 +107,10 @@
 				{:else if slide.type === 'image'}
 					<img
 						class="c-media-slider__media"
-						src={slide.src}
+						src={state.shouldLoad(index) ? slide.src : undefined}
 						alt={slide.alt ?? ''}
 						loading="eager"
+						fetchpriority={index === 0 ? 'high' : 'low'}
 						onload={() => state.markLoaded(index)}
 						onerror={() => state.markLoaded(index)}
 					/>
