@@ -58,7 +58,8 @@ export {
 	pointerPosition,
 	prefersReducedMotion,
 	tiltRotation,
-	tiltSample
+	tiltSample,
+	transformBeachWaterVertical
 } from './function';
 export type {
 	CarouselImage,

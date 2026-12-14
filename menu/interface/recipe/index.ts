@@ -10,4 +10,8 @@ export type { RecipeMegaMenuLink } from './mega-menu-link';
 export type { RecipeMegaMenuPanel } from './mega-menu-panel';
 export type { RecipeMegaMenuTrigger } from './mega-menu-trigger';
 export type { RecipeMenuItem } from './menu-item';
+export type { RecipeMobileMenu } from './mobile-menu';
+export type { RecipeMobileMenuContent } from './mobile-menu-content';
+export type { RecipeMobileMenuFooter } from './mobile-menu-footer';
+export type { RecipeMobileMenuHeader } from './mobile-menu-header';
 export type { RecipeSiteMenu } from './site-menu';

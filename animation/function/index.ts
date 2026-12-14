@@ -15,5 +15,6 @@ export {
 	parseDurationMs,
 	pointerPosition,
 	tiltRotation,
-	tiltSample
+	tiltSample,
+	transformBeachWaterVertical
 } from './transform';

@@ -12,6 +12,10 @@ export type {
 	RecipeMegaMenuPanel,
 	RecipeMegaMenuTrigger,
 	RecipeMenuItem,
+	RecipeMobileMenu,
+	RecipeMobileMenuContent,
+	RecipeMobileMenuFooter,
+	RecipeMobileMenuHeader,
 	RecipeSiteMenu
 } from './recipe';
 export type {

@@ -12,6 +12,10 @@ export {
 	MegaMenuPanel,
 	MegaMenuTrigger,
 	MenuItem,
+	MobileMenu,
+	MobileMenuContent,
+	MobileMenuFooter,
+	MobileMenuHeader,
 	SiteMenu
 } from './component';
 export {
@@ -45,6 +49,10 @@ export type {
 	RecipeMegaMenuPanel,
 	RecipeMegaMenuTrigger,
 	RecipeMenuItem,
+	RecipeMobileMenu,
+	RecipeMobileMenuContent,
+	RecipeMobileMenuFooter,
+	RecipeMobileMenuHeader,
 	RecipeSiteMenu,
 	SlotMegaMenuColumn,
 	SlotMegaMenuFeature,
