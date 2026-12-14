@@ -10,7 +10,14 @@
 	const state = createMegaMenuColumnComponentState(() => props);
 </script>
 
-<div {...state.restProps} class={['c-mega-column', props.class].filter(Boolean).join(' ')}>
+<div
+	{...state.restProps}
+	class={['c-mega-column', props.class].filter(Boolean).join(' ')}
+	data-list-columns={props.listColumns && props.listColumns > 1 ? props.listColumns : undefined}
+	style:--c-mega-column-list-columns={props.listColumns && props.listColumns > 1
+		? props.listColumns
+		: undefined}
+>
 	<p class="c-mega-column__title">{props.title}</p>
 	<ul class="c-mega-column__list">
 		{#each props.links as link (link.id)}
@@ -89,6 +96,13 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	/* Several columns, filled row by row: A A B / B C C. */
+	.c-mega-column[data-list-columns] .c-mega-column__list {
+		display: grid;
+		grid-template-columns: repeat(var(--c-mega-column-list-columns), minmax(0, 1fr));
+		column-gap: 1rem;
 	}
 
 	.c-mega-column__icons {

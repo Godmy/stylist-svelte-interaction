@@ -12,6 +12,7 @@ export function createMegaMenuFeatureComponentState(getProps: () => RecipeMegaMe
 			ctaLabel: _ctaLabel,
 			image: _image,
 			imageAlt: _imageAlt,
+			imageSrcset: _imageSrcset,
 			icon: _icon,
 			content: _content,
 			class: _class,

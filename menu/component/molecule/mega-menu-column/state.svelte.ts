@@ -7,6 +7,7 @@ export function createMegaMenuColumnComponentState(getProps: () => RecipeMegaMen
 		const {
 			title: _title,
 			links: _links,
+			listColumns: _listColumns,
 			iconLinks: _iconLinks,
 			moreLink: _moreLink,
 			compact: _compact,

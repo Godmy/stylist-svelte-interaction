@@ -14,6 +14,8 @@ export interface SlotMegaMenuFeature {
 	ctaLabel?: string;
 	/** Optional background image URL */
 	image?: string;
+	/** Lighter copies of `image` for `srcset` (`<url> <width>w, …`) */
+	imageSrcset?: string;
 	/** Optional alt text for the image */
 	imageAlt?: string;
 	/** Optional icon shown when there is no image */

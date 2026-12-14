@@ -46,6 +46,7 @@
 					<MegaMenuColumn
 						title={column.title}
 						links={column.links}
+						listColumns={column.listColumns}
 						iconLinks={column.iconLinks}
 						moreLink={column.moreLink}
 						compact={props.compact}
