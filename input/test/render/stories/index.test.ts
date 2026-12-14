@@ -15,7 +15,7 @@ describe('input story contracts', () => {
 		eager: true,
 		import: 'default'
 	});
-	it('keeps exactly the 22 retained families', () => expect(Object.keys(stories)).toHaveLength(22));
+	it('keeps exactly the 23 retained families', () => expect(Object.keys(stories)).toHaveLength(23));
 	it.each(Object.entries(stories))(
 		'%s clones and mounts every preset and its custom render',
 		async (path, story) => {

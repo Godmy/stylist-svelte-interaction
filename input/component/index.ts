@@ -25,5 +25,6 @@ export {
 } from './molecule';
 export {
 	RichTextEditor,
+	StructuredTextEditor,
 	TagInput
 } from './organism';

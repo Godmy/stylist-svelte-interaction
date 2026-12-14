@@ -19,5 +19,6 @@ export type { RecipeRadioButtonGroup } from './radio-button-group';
 export type { RecipeRadioGroup } from './radio-group';
 export type { RecipeRichTextEditor } from './rich-text-editor';
 export type { RecipeRichTextFormatToolbar } from './rich-text-format-toolbar';
+export type { RecipeStructuredTextEditor } from './structured-text-editor';
 export type { RecipeTagInput } from './tag-input';
 export type { RecipeTextArea } from './text-area';

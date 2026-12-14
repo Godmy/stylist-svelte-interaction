@@ -1,4 +1,5 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { checkStructuredTextBlock } from './check';
 export { resolveInputAttributes } from './resolve';
 export {
 	createFieldClassState,

@@ -20,10 +20,13 @@ export {
 	RadioGroup,
 	RichTextEditor,
 	RichTextFormatToolbar,
+	StructuredTextEditor,
 	TagInput,
 	TextArea
 } from './component';
+export { INPUT_STRUCTURED_TEXT_EDITOR_MESSAGE } from './const';
 export {
+	checkStructuredTextBlock,
 	createCharacterCountState,
 	createFieldClassState,
 	createFieldPresetState,
@@ -34,6 +37,7 @@ export {
 	resolveCharacterCountState,
 	resolveInputAttributes
 } from './function';
+export type { InputStructuredTextBlock } from './type';
 export type {
 	RecipeCharactersCount,
 	RecipeCheckboxGroup,
@@ -55,6 +59,7 @@ export type {
 	RecipeRadioGroup,
 	RecipeRichTextEditor,
 	RecipeRichTextFormatToolbar,
+	RecipeStructuredTextEditor,
 	RecipeTagInput,
 	RecipeTextArea,
 	SlotInputBase,

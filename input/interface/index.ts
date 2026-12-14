@@ -20,6 +20,7 @@ export type {
 	RecipeRadioGroup,
 	RecipeRichTextEditor,
 	RecipeRichTextFormatToolbar,
+	RecipeStructuredTextEditor,
 	RecipeTagInput,
 	RecipeTextArea
 } from './recipe';
