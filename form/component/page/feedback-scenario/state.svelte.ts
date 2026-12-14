@@ -1,7 +1,7 @@
 import type { RecipeFeedbackScenario } from '$stylist/form/interface/recipe/feedback-scenario';
 /** Reactive behavior of feedback-scenario; props are read lazily when needed. */
 export function createFeedbackScenarioComponentState(_props?: () => RecipeFeedbackScenario) {
-	let tone = $state<'dark' | 'light'>('dark');
+	let tone = $state<'auto' | 'dark' | 'light'>('auto');
 	let question = $state('Как прошла консультация?');
 	let latest = $state<number>();
 	const labels = {

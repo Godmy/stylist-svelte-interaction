@@ -142,6 +142,8 @@
 	}
 
 	.c-combobox__input {
+		min-width: 0;
+		font: inherit;
 		flex: 1;
 		background: transparent;
 		border: none;
@@ -205,6 +207,8 @@
 	}
 
 	.c-combobox__dropdown {
+		box-sizing: border-box;
+		color: var(--color-text-primary);
 		position: absolute;
 		top: 100%;
 		left: 0;
@@ -220,6 +224,8 @@
 	}
 
 	.c-combobox__option {
+		box-sizing: border-box;
+		font: inherit;
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
@@ -235,16 +241,16 @@
 	}
 
 	.c-combobox__option:hover:not([data-disabled]) {
-		background: var(--color-primary-50);
+		background: color-mix(in srgb, var(--color-primary-500) 12%, var(--color-background-primary));
 	}
 
 	.c-combobox__option[data-highlighted] {
-		background: var(--color-primary-50);
+		background: color-mix(in srgb, var(--color-primary-500) 12%, var(--color-background-primary));
 	}
 
 	.c-combobox__option[data-selected] {
-		background: var(--color-primary-100);
-		color: var(--color-primary-700);
+		background: color-mix(in srgb, var(--color-primary-500) 22%, var(--color-background-primary));
+		color: var(--color-text-primary);
 	}
 
 	.c-combobox__option[data-disabled] {

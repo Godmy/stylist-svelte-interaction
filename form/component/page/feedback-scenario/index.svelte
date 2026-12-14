@@ -39,6 +39,7 @@
 		<HtmlLabel class="c-feedback-scenario__field">
 			Оформление
 			<HtmlSelect class="c-feedback-scenario__input" bind:value={state.tone}>
+				<HtmlOption value="auto">По теме</HtmlOption>
 				<HtmlOption value="dark">Тёмное</HtmlOption>
 				<HtmlOption value="light">Светлое</HtmlOption>
 			</HtmlSelect>
@@ -75,6 +76,7 @@
 			background: var(--color-background-tertiary, var(--color-background-secondary));
 		}
 		.c-feedback-scenario__panel {
+			min-width: 0;
 			display: flex;
 			flex-direction: column;
 			gap: calc(var(--space-4, 1rem) * 0.75);
@@ -94,6 +96,9 @@
 			font-weight: var(--font-weight-medium, 500);
 		}
 		.c-feedback-scenario__input {
+			box-sizing: border-box;
+			min-width: 0;
+			color-scheme: inherit;
 			padding: var(--density-block, 0.5rem) var(--density-inline, 0.75rem);
 			border: var(--border-width-thin, 1px) solid var(--color-border-secondary);
 			border-radius: var(--radius-1-5, 0.375rem);

@@ -17,7 +17,7 @@
 	let {
 		element = $bindable(null),
 		title = 'How did it go?',
-		tone = 'dark',
+		tone = 'auto',
 		labels,
 		onScoreSubmit,
 		class: className,
@@ -95,6 +95,12 @@
 <style>
 	:global {
 		.c-rating-feedback {
+			box-sizing: border-box;
+			width: 100%;
+			min-width: 0;
+			background: var(--color-background-primary);
+			color: var(--color-text-primary);
+			border: 1px solid var(--color-border-primary);
 			--c-rating-feedback-accent: var(--color-warning-400, #fbbf24);
 			max-width: 25.625rem;
 			padding: calc(var(--space-4, 1rem) * 2);
@@ -107,7 +113,11 @@
 		}
 		.c-rating-feedback--light {
 			border: var(--border-width-thin, 1px) solid var(--color-warning-200, #fde68a);
-			background: var(--color-warning-50, #fffbeb);
+			background: color-mix(
+				in srgb,
+				var(--color-warning-400, #fbbf24) 10%,
+				var(--color-background-primary)
+			);
 			color: var(--color-text-primary);
 		}
 		.c-rating-feedback__mark {
@@ -152,6 +162,8 @@
 			gap: calc(var(--space-4, 1rem) * 0.6);
 		}
 		.c-rating-feedback__rating {
+			flex: 0 1 2.8rem;
+			min-width: 0;
 			position: relative;
 			display: grid;
 			place-items: center;
@@ -202,12 +214,20 @@
 		}
 		@media (max-width: 440px) {
 			.c-rating-feedback {
+				box-sizing: border-box;
+				width: 100%;
+				min-width: 0;
+				background: var(--color-background-primary);
+				color: var(--color-text-primary);
+				border: 1px solid var(--color-border-primary);
 				padding: calc(var(--space-4, 1rem) * 1.2);
 			}
 			.c-rating-feedback__ratings {
 				gap: calc(var(--space-4, 1rem) * 0.35);
 			}
 			.c-rating-feedback__rating {
+				flex: 0 1 2.8rem;
+				min-width: 0;
 				width: 2.5rem;
 				height: 2.5rem;
 			}

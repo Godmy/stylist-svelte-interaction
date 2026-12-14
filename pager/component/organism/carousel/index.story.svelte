@@ -35,9 +35,10 @@
 <style>
 	._card {
 		padding: 1rem 1.25rem;
-		border: 1px solid #e3ddd2;
+		border: 1px solid var(--color-border-primary);
 		border-radius: 16px;
-		background: #fff;
+		background: var(--color-background-primary);
+		color: var(--color-text-primary);
 	}
 	._card p {
 		margin: 0.5rem 0 0;

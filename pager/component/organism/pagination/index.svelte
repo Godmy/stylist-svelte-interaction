@@ -8,7 +8,7 @@
 </script>
 
 <div class={state.containerClass} {...state.restProps}>
-	<nav class={state.navClass} aria-label="pagination">
+	<nav data-size={props.size ?? 'md'} class={state.navClass} aria-label="pagination">
 		{#if state.showFirstLast}
 			<button
 				type="button"
@@ -40,6 +40,7 @@
 				type="button"
 				class={state.buttonClassComputed}
 				onclick={() => state.goToPage(1)}
+				disabled={state.disabled}
 				aria-label="Go to page 1"
 			>
 				1
@@ -57,6 +58,7 @@
 					: state.buttonClassComputed}
 				onclick={() => state.goToPage(page)}
 				aria-current={page === state.currentPage ? 'page' : undefined}
+				disabled={state.disabled}
 				aria-label={`Go to page ${page}`}
 			>
 				{page}
@@ -71,6 +73,7 @@
 				type="button"
 				class={state.buttonClassComputed}
 				onclick={() => state.goToPage(state.totalPages)}
+				disabled={state.disabled}
 				aria-label={`Go to page ${state.totalPages}`}
 			>
 				{state.totalPages}
@@ -108,92 +111,59 @@
 </div>
 
 <style>
-	.pagination__pagination {
+	.pagination__nav {
+		--pagination-size: 2.25rem;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
 	}
-
-	.pagination__page-item {
+	.pagination__nav[data-size='xs'] {
+		--pagination-size: 1.75rem;
+	}
+	.pagination__nav[data-size='sm'] {
+		--pagination-size: 2rem;
+	}
+	.pagination__nav[data-size='lg'] {
+		--pagination-size: 2.75rem;
+	}
+	.pagination__nav > button,
+	.pagination__dots {
+		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		font-weight: 500;
+		flex: 0 0 auto;
+		min-width: var(--pagination-size);
+		height: var(--pagination-size);
+		padding: 0 0.5rem;
+		border: 1px solid var(--color-border-primary);
 		border-radius: 0.375rem;
-		transition-property: color, background-color, border-color;
-		transition-duration: 150ms;
-		background-color: var(--color-primary-600);
+		background: var(--color-background-primary);
 		color: var(--color-text-primary);
+		font: inherit;
+		line-height: 1;
 		cursor: pointer;
-		pointer-events: none;
 	}
-	.pagination__page-item:focus-visible {
-		outline: 2px solid transparent;
+	.pagination__nav > button:hover:not(:disabled) {
+		background: var(--color-background-secondary);
+	}
+	.pagination__nav > button[aria-current='page'] {
+		background: var(--color-primary-600);
+		color: var(--color-on-primary, white);
+		border-color: var(--color-primary-600);
+	}
+	.pagination__nav > button:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+	.pagination__nav > button:focus-visible {
+		outline: 2px solid var(--color-primary-500);
 		outline-offset: 2px;
-		box-shadow: 0 0 0 3px var(--color-primary-500);
 	}
-	.pagination__page-item:hover {
-		background-color: var(--color-background-secondary);
-	}
-
-	.pagination__pagination-ellipsis {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 2.25rem;
-		height: 2.25rem;
+	.pagination__dots {
+		border-color: transparent;
+		background: transparent;
+		cursor: default;
 		color: var(--color-text-secondary);
-	}
-
-	.pagination__pagination-prev {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-weight: 500;
-		border-radius: 0.375rem;
-		transition-property: color, background-color, border-color;
-		transition-duration: 150ms;
-		height: 2.25rem;
-		width: 2.25rem;
-		color: var(--color-text-primary);
-		cursor: pointer;
-		pointer-events: none;
-	}
-	.pagination__pagination-prev:focus-visible {
-		outline: 2px solid transparent;
-		outline-offset: 2px;
-		box-shadow: 0 0 0 3px var(--color-primary-500);
-	}
-	.pagination__pagination-prev:hover {
-		background-color: var(--color-background-secondary);
-	}
-
-	.pagination__pagination-next {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-weight: 500;
-		border-radius: 0.375rem;
-		transition-property: color, background-color, border-color;
-		transition-duration: 150ms;
-		height: 2.25rem;
-		width: 2.25rem;
-		color: var(--color-text-primary);
-		cursor: pointer;
-		pointer-events: none;
-	}
-	.pagination__pagination-next:focus-visible {
-		outline: 2px solid transparent;
-		outline-offset: 2px;
-		box-shadow: 0 0 0 3px var(--color-primary-500);
-	}
-	.pagination__pagination-next:hover {
-		background-color: var(--color-background-secondary);
-	}
-
-	.pagination__pagination-container {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
 	}
 </style>

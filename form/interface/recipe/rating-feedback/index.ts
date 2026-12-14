@@ -10,8 +10,8 @@ export interface RecipeRatingFeedback extends ComputeIntersectAll<
 		BehaviorRatingFeedback,
 		{
 			title?: string;
-			/** `dark` uses the inverse surface, `light` the warm container surface. */
-			tone?: 'dark' | 'light';
+			/** `auto` follows the current theme; explicit tones remain available. */
+			tone?: 'auto' | 'dark' | 'light';
 			labels?: Partial<Record<keyof typeof PresetRatingFeedbackLabels, string>>;
 		}
 	]

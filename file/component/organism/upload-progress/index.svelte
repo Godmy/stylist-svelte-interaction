@@ -19,8 +19,8 @@
 			`c-upload-progress ${state.hostClass}`
 		)
 	);
-	const noUploadsMessageClasses = 'text-center py-4 text-[--color-text-secondary]';
-	const hiddenUploadsMessageClasses = 'text-center text-sm text-[--color-text-secondary] py-2';
+	const noUploadsMessageClasses = 'up-empty';
+	const hiddenUploadsMessageClasses = 'up-empty';
 </script>
 
 <div class={hostClasses} {...state.restProps}>
@@ -160,8 +160,28 @@
 </div>
 
 <style>
+	.c-upload-progress {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		color: var(--color-text-primary);
+	}
+	.up-empty {
+		padding: 1rem;
+		text-align: center;
+		color: var(--color-text-secondary);
+	}
+	.up-info {
+		flex: 1;
+		min-width: 0;
+	}
 	.up-icon {
 		flex-shrink: 0;
+	}
+	.up-empty {
+		padding: 1rem;
+		text-align: center;
+		color: var(--color-text-secondary);
 	}
 	.up-info {
 		margin-left: 0.75rem;
@@ -257,15 +277,27 @@
 	}
 	.up-item--success {
 		border-color: var(--color-success-border, var(--color-success-500));
-		background-color: var(--color-success-bg, var(--color-success-50));
+		background-color: color-mix(
+			in srgb,
+			var(--color-success-500) 12%,
+			var(--color-background-primary)
+		);
 	}
 	.up-item--error {
 		border-color: var(--color-danger-border, var(--color-danger-500));
-		background-color: var(--color-danger-bg, var(--color-danger-50));
+		background-color: color-mix(
+			in srgb,
+			var(--color-danger-500) 12%,
+			var(--color-background-primary)
+		);
 	}
 	.up-item--uploading {
 		border-color: var(--color-info-border, var(--color-primary-500));
-		background-color: var(--color-info-bg, var(--color-primary-50));
+		background-color: color-mix(
+			in srgb,
+			var(--color-primary-500) 12%,
+			var(--color-background-primary)
+		);
 	}
 	.up-item--idle {
 		border-color: var(--color-default-border, var(--color-border-primary));
@@ -281,13 +313,13 @@
 		transition: all var(--duration-300, 300ms);
 	}
 	.up-bar--low {
-		background-color: var(--color-success-400, #4ade80);
+		background-color: var(--color-background-secondary);
 	}
 	.up-bar--mid {
-		background-color: var(--color-success-500, #22c55e);
+		background-color: var(--color-background-secondary);
 	}
 	.up-bar--high {
-		background-color: var(--color-success-600, #16a34a);
+		background-color: var(--color-background-secondary);
 	}
 	.up-fill {
 		height: 100%;

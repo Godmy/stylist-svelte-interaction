@@ -131,8 +131,12 @@
 			cursor: pointer;
 		}
 		:where(.c-search-suggestion__button:hover) {
-			background: var(--color-primary-50, Canvas);
-			color: var(--color-primary-700, CanvasText);
+			background: color-mix(
+				in srgb,
+				var(--color-primary-500, Highlight) 15%,
+				var(--color-background-primary, Canvas)
+			);
+			color: var(--color-text-primary, CanvasText);
 		}
 		:where(.c-search-suggestion__row) {
 			display: flex;

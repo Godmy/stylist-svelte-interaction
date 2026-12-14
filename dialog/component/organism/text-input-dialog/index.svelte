@@ -72,6 +72,10 @@
 	}
 
 	.dialog {
+		box-sizing: border-box;
+		min-width: 0;
+		max-height: calc(100dvh - 2rem);
+		overflow: auto;
 		width: min(720px, 100%);
 		display: grid;
 		gap: 1rem;
@@ -102,11 +106,15 @@
 	}
 
 	.dialog-body {
+		min-width: 0;
 		display: grid;
 		gap: 0.75rem;
 	}
 
 	.dialog-textarea {
+		box-sizing: border-box;
+		min-width: 0;
+		max-width: 100%;
 		width: 100%;
 		min-height: 280px;
 		padding: 0.9rem;

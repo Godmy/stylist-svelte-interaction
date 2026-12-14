@@ -120,12 +120,18 @@
 			display: none;
 		}
 		:where(.c-auto-complete__item) {
+			color: var(--color-text-primary, CanvasText);
 			margin: 0;
 			padding: var(--density-block, 0.5rem) var(--density-inline, 0.75rem);
 			cursor: pointer;
 		}
 		:where(.c-auto-complete__item:hover, .c-auto-complete__item[aria-selected='true']) {
-			background: var(--color-primary-100, Highlight);
+			background: color-mix(
+				in srgb,
+				var(--color-primary-500, Highlight) 18%,
+				var(--color-background-primary, Canvas)
+			);
+			color: var(--color-text-primary, CanvasText);
 		}
 		:where(.c-auto-complete__meta) {
 			margin-inline-start: var(--space-2, 0.5rem);
