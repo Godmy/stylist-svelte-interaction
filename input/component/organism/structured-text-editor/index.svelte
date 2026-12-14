@@ -59,15 +59,15 @@
 </HtmlDiv>
 
 <style>
-	.input-structured-text {
+	:global(.input-structured-text) {
 		display: grid;
 		gap: var(--space-4);
 	}
-	.input-structured-text__block {
+	:global(.input-structured-text__block) {
 		display: grid;
 		gap: var(--space-2);
 	}
-	.input-structured-text__meta {
+	:global(.input-structured-text__meta) {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-1) var(--space-4);
@@ -75,7 +75,7 @@
 		font-size: 0.8125em;
 		color: var(--color-text-secondary);
 	}
-	.input-structured-text__checks {
+	:global(.input-structured-text__checks) {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-1) var(--space-3);
@@ -83,13 +83,13 @@
 		padding: 0;
 		list-style: none;
 	}
-	.input-structured-text__check[data-ok='true'] {
+	:global(.input-structured-text__check[data-ok='true']) {
 		color: var(--color-success-700);
 	}
-	.input-structured-text__check[data-ok='false'] {
+	:global(.input-structured-text__check[data-ok='false']) {
 		color: var(--color-danger-600);
 	}
-	.input-structured-text__status {
+	:global(.input-structured-text__status) {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -97,10 +97,10 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
-	.input-structured-text__summary {
+	:global(.input-structured-text__summary) {
 		font-weight: var(--font-weight-semibold, 600);
 	}
-	.input-structured-text__summary[data-complete='true'] {
+	:global(.input-structured-text__summary[data-complete='true']) {
 		color: var(--color-success-700);
 	}
 </style>
