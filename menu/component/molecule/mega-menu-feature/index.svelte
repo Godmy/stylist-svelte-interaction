@@ -22,6 +22,8 @@
 		<img
 			class="c-mega-feature__image"
 			src={props.image}
+			srcset={props.imageSrcset}
+			sizes={props.imageSrcset ? '(max-width: 768px) 100vw, 360px' : undefined}
 			alt={props.imageAlt ?? ''}
 			loading="lazy"
 		/>
